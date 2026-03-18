@@ -31,6 +31,10 @@ export type RegisterOutputResponse = {
   endpoint_route?: string;
 };
 
+export type StatsResponse = {
+  stats_json?: string;
+};
+
 export class ApiClient {
   private serverManager: SmelterManager;
 
@@ -150,5 +154,13 @@ export class ApiClient {
       route: `/api/start`,
       body: {},
     });
+  }
+
+  public async stats(): Promise<StatsResponse> {
+    return this.serverManager.sendRequest({
+      method: 'GET',
+      route: `/stats`,
+      body: {},
+    })
   }
 }
