@@ -1,8 +1,10 @@
-use bytes::Bytes;
+use bytes::{BufMut, Bytes, BytesMut};
 
 use crate::{RtmpMessageSerializeError, error::FlvVideoTagParseError};
 
-use super::video::{VideoTag, VideoTagFrameType, parse_composition_time};
+use super::video::{
+    VideoTag, VideoTagFrameType, parse_composition_time, serialize_composition_time,
+};
 
 const EX_HEADER_BIT: u8 = 0b10000000;
 
@@ -33,7 +35,6 @@ impl VideoCommand {
         }
     }
 
-    #[allow(unused)]
     fn into_raw(self) -> u8 {
         self as u8
     }
@@ -109,7 +110,6 @@ impl VideoFourCc {
         }
     }
 
-    #[allow(unused)]
     fn to_bytes(self) -> [u8; 4] {
         match self {
             Self::Vp08 => *b"vp08",
@@ -142,7 +142,6 @@ impl VideoPacketModExType {
         }
     }
 
-    #[allow(unused)]
     fn into_raw(self) -> u8 {
         match self {
             Self::TimestampOffsetNano => 0,
@@ -384,6 +383,84 @@ impl EnhancedVideoTag {
     }
 
     pub fn serialize(&self) -> Result<Bytes, RtmpMessageSerializeError> {
-        unimplemented!()
+        let (raw_packet_type, body_bytes) = self.serialize_body()?;
+
+        // Build ModEx prefix if timestamp_nano_offset is present.
+        let has_mod_ex = self.timestamp_nano_offset.is_some();
+        let first_byte_packet_type = if has_mod_ex {
+            RawVideoPacketType::ModEx
+        } else {
+            raw_packet_type
+        };
+
+        let first_byte =
+            EX_HEADER_BIT | (self.frame_type.into_raw() << 4) | first_byte_packet_type.into_raw();
+
+        let mut buf = BytesMut::with_capacity(1 + 8 + body_bytes.len());
+        buf.put_u8(first_byte);
+
+        if let Some(nano_offset) = self.timestamp_nano_offset {
+            // ModEx data size: UI8 + 1 = 3, so UI8 = 2
+            buf.put_u8(2);
+            // UI24 nanosecond offset
+            buf.put(&nano_offset.to_be_bytes()[1..4]);
+            // [ModExType(4 bits) | RawVideoPacketType(4 bits)]
+            buf.put_u8(
+                (VideoPacketModExType::TimestampOffsetNano.into_raw() << 4)
+                    | raw_packet_type.into_raw(),
+            );
+        }
+
+        buf.put(body_bytes);
+        Ok(buf.freeze())
+    }
+
+    /// Serializes the body and returns the raw packet type and body bytes.
+    fn serialize_body(&self) -> Result<(RawVideoPacketType, Bytes), RtmpMessageSerializeError> {
+        match &self.body {
+            EnhancedVideoBody::Command(cmd) => {
+                let mut buf = BytesMut::with_capacity(1);
+                buf.put_u8(cmd.into_raw());
+                // Use SequenceStart (0) as the packet type for command frames.
+                // During parsing, any non-Metadata packet type with VideoInfoOrCommandFrame
+                // frame_type is treated as a command.
+                Ok((RawVideoPacketType::SequenceStart, buf.freeze()))
+            }
+            EnhancedVideoBody::Packet {
+                four_cc,
+                packet_type,
+            } => {
+                let (raw_type, payload) = match packet_type {
+                    VideoPacketType::SequenceStart(data) => {
+                        (RawVideoPacketType::SequenceStart, data.clone())
+                    }
+                    VideoPacketType::CodedFrames {
+                        composition_time,
+                        data,
+                    } => {
+                        if four_cc.has_composition_time() {
+                            // CodedFrames with SI24 composition time prefix
+                            let mut buf = BytesMut::with_capacity(3 + data.len());
+                            serialize_composition_time(&mut buf, *composition_time);
+                            buf.put(&data[..]);
+                            (RawVideoPacketType::CodedFrames, buf.freeze())
+                        } else {
+                            // CodedFramesX: no composition time on wire
+                            (RawVideoPacketType::CodedFramesX, data.clone())
+                        }
+                    }
+                    VideoPacketType::SequenceEnd => (RawVideoPacketType::SequenceEnd, Bytes::new()),
+                    VideoPacketType::Metadata(data) => (RawVideoPacketType::Metadata, data.clone()),
+                    VideoPacketType::Mpeg2TsSequenceStart(data) => {
+                        (RawVideoPacketType::Mpeg2TsSequenceStart, data.clone())
+                    }
+                };
+
+                let mut buf = BytesMut::with_capacity(4 + payload.len());
+                buf.put(&four_cc.to_bytes()[..]);
+                buf.put(payload);
+                Ok((raw_type, buf.freeze()))
+            }
+        }
     }
 }
