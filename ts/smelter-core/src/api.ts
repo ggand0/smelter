@@ -160,7 +160,6 @@ export class ApiClient {
     return this.serverManager.sendRequest({
       method: 'GET',
       route: `/stats`,
-      body: {},
     })
   }
 }

@@ -1,6 +1,6 @@
 import type { Renderers } from '@swmansion/smelter';
 import { _smelterInternals } from '@swmansion/smelter';
-import type { RegisterInputResponse } from '../api';
+import type { RegisterInputResponse, StatsResponse } from '../api';
 import { ApiClient } from '../api';
 import type { SmelterManager } from '../smelterManager';
 import type { RegisterOutput } from '../api/output';
@@ -146,5 +146,9 @@ export class OfflineSmelter {
     if (this.renderStarted) {
       throw new Error('Render was already started.');
     }
+  }
+
+  public async stats(): Promise<StatsResponse> {
+    return this.api.stats();
   }
 }

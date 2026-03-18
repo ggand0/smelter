@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { OfflineSmelter as CoreSmelter, StateGuard } from '@swmansion/smelter-core';
+import { OfflineSmelter as CoreSmelter, StateGuard, type StatsResponse } from '@swmansion/smelter-core';
 import type { Renderers } from '@swmansion/smelter';
 import { pino } from 'pino';
 import type {
@@ -107,6 +107,12 @@ export default class OfflineSmelter {
         route: `/api/font/register`,
         body: formData,
       });
+    });
+  }
+
+  public async stats(): Promise<StatsResponse> {
+    return await this.scheduler.run(async () => {
+      return this.coreSmelter.stats();
     });
   }
 }

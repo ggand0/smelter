@@ -2,7 +2,7 @@ import fetch from 'node-fetch';
 import FormData from 'form-data';
 import type { ReactElement } from 'react';
 import type { SmelterManager } from '@swmansion/smelter-core';
-import { OfflineSmelter as CoreSmelter, StateGuard } from '@swmansion/smelter-core';
+import { OfflineSmelter as CoreSmelter, StateGuard, type StatsResponse } from '@swmansion/smelter-core';
 import type { Renderers } from '@swmansion/smelter';
 
 import type {
@@ -103,6 +103,12 @@ export default class OfflineSmelter {
         route: `/api/font/register`,
         body: formData,
       });
+    });
+  }
+
+  public async stats(): Promise<StatsResponse> {
+    return await this.scheduler.run(async () => {
+      return this.coreSmelter.stats();
     });
   }
 }

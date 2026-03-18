@@ -3,7 +3,7 @@ import FormData from 'form-data';
 import fetch from 'node-fetch';
 import type { Renderers } from '@swmansion/smelter';
 import type { SmelterManager } from '@swmansion/smelter-core';
-import { StateGuard, Smelter as CoreSmelter } from '@swmansion/smelter-core';
+import { StateGuard, Smelter as CoreSmelter, type StatsResponse } from '@swmansion/smelter-core';
 
 import LocallySpawnedInstance from '../manager/locallySpawnedInstance';
 import { createLogger } from '../logger';
@@ -177,6 +177,12 @@ export default class Smelter {
   public async terminate(): Promise<void> {
     await this.scheduler.runBlocking(async () => {
       await this.coreSmelter.terminate();
+    });
+  }
+
+  public async stats(): Promise<StatsResponse> {
+    return await this.scheduler.run(async () => {
+      return this.coreSmelter.stats();
     });
   }
 }
