@@ -15,6 +15,11 @@ import type {
   RtpOutputStatsReport,
 } from './stats/output.js';
 
+export type StatsReport = {
+  inputs: Record<string, InputStatsReport>;
+  outputs: Record<string, OutputStatsReport>;
+};
+
 export type InputStatsReport =
   | {
       rtp: RtpInputStatsReport;

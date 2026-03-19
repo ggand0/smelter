@@ -32,7 +32,7 @@ export type RegisterOutputResponse = {
 };
 
 export type StatsResponse = {
-  stats_json?: string;
+  stats_report?: string;
 };
 
 export class ApiClient {

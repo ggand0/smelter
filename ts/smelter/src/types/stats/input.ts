@@ -32,6 +32,7 @@ export type WhipInputStatsReport = {
   videoRtp: RtpJitterBufferStatsReport;
   audioRtp: RtpJitterBufferStatsReport;
 };
+
 export type WhepInputStatsReport = {
   videoRtp: RtpJitterBufferStatsReport;
   audioRtp: RtpJitterBufferStatsReport;
