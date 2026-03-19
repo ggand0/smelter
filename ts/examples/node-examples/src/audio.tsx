@@ -4,10 +4,6 @@ import { downloadAllAssets, ffplayStartRtmpServerAsync } from './utils';
 import path from 'path';
 import { useState, useEffect } from 'react';
 
-function sleep(ms: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
 function ExampleApp() {
   const [streamWithAudio, setStream] = useState('input_1');
   useEffect(() => {
@@ -89,12 +85,5 @@ async function run() {
   });
 
   await smelter.start();
-
-  while (true) {
-    await sleep(1000);
-    console.clear();
-    let json_string = await smelter.stats();
-    console.dir(json_string, { depth: null });
-  }
 }
 void run();

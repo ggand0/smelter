@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
 import { pino } from 'pino';
-import type { Renderers } from '@swmansion/smelter';
-import { Smelter as CoreSmelter, StateGuard, type StatsResponse } from '@swmansion/smelter-core';
+import type { Renderers, StatsReport } from '@swmansion/smelter';
+import { Smelter as CoreSmelter, StateGuard } from '@swmansion/smelter-core';
 import type {
   RegisterInput,
   RegisterMp4InputResponse,
@@ -184,7 +184,7 @@ export default class Smelter {
     });
   }
 
-  public async stats(): Promise<StatsResponse> {
+  public async stats(): Promise<StatsReport> {
     return await this.scheduler.run(async () => {
       return this.coreSmelter.stats();
     });

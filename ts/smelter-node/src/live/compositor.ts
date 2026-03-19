@@ -1,13 +1,8 @@
 import type { ReactElement } from 'react';
 import FormData from 'form-data';
 import fetch from 'node-fetch';
-import type { Renderers } from '@swmansion/smelter';
-import {
-  type SmelterManager,
-  StateGuard,
-  Smelter as CoreSmelter,
-  type StatsResponse,
-} from '@swmansion/smelter-core';
+import type { Renderers, StatsReport } from '@swmansion/smelter';
+import { type SmelterManager, StateGuard, Smelter as CoreSmelter } from '@swmansion/smelter-core';
 
 import LocallySpawnedInstance from '../manager/locallySpawnedInstance';
 import { createLogger } from '../logger';
@@ -184,7 +179,7 @@ export default class Smelter {
     });
   }
 
-  public async stats(): Promise<StatsResponse> {
+  public async stats(): Promise<StatsReport> {
     return await this.scheduler.run(async () => {
       return this.coreSmelter.stats();
     });

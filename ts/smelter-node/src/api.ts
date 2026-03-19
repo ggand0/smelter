@@ -45,4 +45,4 @@ export type RegisterWhipServerInputResponse = {
   endpointRoute: string;
 };
 
-export type { StatsResponse } from '@swmansion/smelter-core';
+export type { StatsReport } from '@swmansion/smelter';

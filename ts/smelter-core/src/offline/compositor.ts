@@ -1,6 +1,6 @@
-import type { Renderers } from '@swmansion/smelter';
+import type { Renderers, StatsReport } from '@swmansion/smelter';
 import { _smelterInternals } from '@swmansion/smelter';
-import type { RegisterInputResponse, StatsResponse } from '../api';
+import type { RegisterInputResponse } from '../api';
 import { ApiClient } from '../api';
 import type { SmelterManager } from '../smelterManager';
 import type { RegisterOutput } from '../api/output';
@@ -148,7 +148,7 @@ export class OfflineSmelter {
     }
   }
 
-  public async stats(): Promise<StatsResponse> {
+  public async stats(): Promise<StatsReport> {
     return this.api.stats();
   }
 }

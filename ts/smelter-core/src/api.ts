@@ -3,6 +3,7 @@ import type { SmelterManager } from './smelterManager';
 import type { RegisterOutputRequest } from './api/output';
 import { inputRefIntoRawId, type InputRef, type RegisterInputRequest } from './api/input';
 import { imageRefIntoRawId, type ImageRef } from './api/image';
+import { type StatsReport } from '@swmansion/smelter';
 
 export { Api };
 
@@ -29,10 +30,6 @@ export type RegisterInputResponse = {
 
 export type RegisterOutputResponse = {
   endpoint_route?: string;
-};
-
-export type StatsResponse = {
-  stats_report?: string;
 };
 
 export class ApiClient {
@@ -156,7 +153,7 @@ export class ApiClient {
     });
   }
 
-  public async stats(): Promise<StatsResponse> {
+  public async stats(): Promise<StatsReport> {
     return this.serverManager.sendRequest({
       method: 'GET',
       route: `/stats`,

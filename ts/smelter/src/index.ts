@@ -17,6 +17,7 @@ import {
 import Show, { ShowProps } from './components/Show.js';
 import { SlideShow, Slide, SlideProps, SlideShowProps } from './components/SlideShow.js';
 import Mp4, { Mp4Props } from './components/Mp4.js';
+import { StatsReport } from './types/stats.js';
 
 export {
   RegisterRtpInput,
@@ -72,3 +73,5 @@ export {
 export { useInputStreams, useAudioInput, useBlockingTask, useAfterTimestamp, useCurrentTimestamp };
 
 export { ShaderParam, ShaderParamStructField, EasingFunction, Transition };
+
+export { StatsReport };
