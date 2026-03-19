@@ -2,8 +2,8 @@ import type { ReactElement } from 'react';
 import FormData from 'form-data';
 import fetch from 'node-fetch';
 import type { Renderers } from '@swmansion/smelter';
-import type {
-  SmelterManager,
+import {
+  type SmelterManager,
   StateGuard,
   Smelter as CoreSmelter,
   type StatsResponse,

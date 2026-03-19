@@ -1,8 +1,8 @@
 import fetch from 'node-fetch';
 import FormData from 'form-data';
 import type { ReactElement } from 'react';
-import type {
-  SmelterManager,
+import {
+  type SmelterManager,
   OfflineSmelter as CoreSmelter,
   StateGuard,
   type StatsResponse,
