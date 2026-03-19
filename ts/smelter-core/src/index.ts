@@ -2,7 +2,13 @@ import * as Output from './api/output';
 import * as Input from './api/input';
 
 export { Output, Input };
-export { ApiClient, ApiRequest, MultipartRequest, RegisterInputResponse, StatsResponse } from './api';
+export {
+  ApiClient,
+  ApiRequest,
+  MultipartRequest,
+  RegisterInputResponse,
+  StatsResponse,
+} from './api';
 export { Smelter } from './live/compositor';
 export { OfflineSmelter } from './offline/compositor';
 export { SmelterManager, SetupInstanceOptions } from './smelterManager';

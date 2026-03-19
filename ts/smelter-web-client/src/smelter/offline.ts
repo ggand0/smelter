@@ -1,5 +1,9 @@
 import type { ReactElement } from 'react';
-import { OfflineSmelter as CoreSmelter, StateGuard, type StatsResponse } from '@swmansion/smelter-core';
+import {
+  OfflineSmelter as CoreSmelter,
+  StateGuard,
+  type StatsResponse,
+} from '@swmansion/smelter-core';
 import type { Renderers } from '@swmansion/smelter';
 import { pino } from 'pino';
 import type {

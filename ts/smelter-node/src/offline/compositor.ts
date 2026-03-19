@@ -1,8 +1,12 @@
 import fetch from 'node-fetch';
 import FormData from 'form-data';
 import type { ReactElement } from 'react';
-import type { SmelterManager } from '@swmansion/smelter-core';
-import { OfflineSmelter as CoreSmelter, StateGuard, type StatsResponse } from '@swmansion/smelter-core';
+import type {
+  SmelterManager,
+  OfflineSmelter as CoreSmelter,
+  StateGuard,
+  type StatsResponse,
+} from '@swmansion/smelter-core';
 import type { Renderers } from '@swmansion/smelter';
 
 import type {

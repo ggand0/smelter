@@ -2,8 +2,12 @@ import type { ReactElement } from 'react';
 import FormData from 'form-data';
 import fetch from 'node-fetch';
 import type { Renderers } from '@swmansion/smelter';
-import type { SmelterManager } from '@swmansion/smelter-core';
-import { StateGuard, Smelter as CoreSmelter, type StatsResponse } from '@swmansion/smelter-core';
+import type {
+  SmelterManager,
+  StateGuard,
+  Smelter as CoreSmelter,
+  type StatsResponse,
+} from '@swmansion/smelter-core';
 
 import LocallySpawnedInstance from '../manager/locallySpawnedInstance';
 import { createLogger } from '../logger';
