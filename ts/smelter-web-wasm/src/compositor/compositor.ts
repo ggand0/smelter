@@ -1,5 +1,4 @@
 import { Smelter as CoreSmelter, StateGuard } from '@swmansion/smelter-core';
-import type { StatsReport } from '@swmansion/smelter';
 import type { ReactElement } from 'react';
 import type { Logger } from 'pino';
 import { pino } from 'pino';
@@ -170,12 +169,6 @@ export default class Smelter {
     });
   }
 
-  public async stats(): Promise<StatsReport> {
-    return await this.scheduler.run(async () => {
-      assert(this.coreSmelter);
-      return this.coreSmelter.stats();
-    });
-  }
 }
 
 function resolveFramerate(framerate?: number | Framerate): Framerate {
