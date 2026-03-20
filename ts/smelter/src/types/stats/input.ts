@@ -1,6 +1,6 @@
 export type RtpInputStatsReport = {
-  videoRtp: string;
-  audioRtp: string;
+  videoRtp: RtpJitterBufferStatsReport;
+  audioRtp: RtpJitterBufferStatsReport;
 };
 
 export type RtpJitterBufferStatsReport = {
