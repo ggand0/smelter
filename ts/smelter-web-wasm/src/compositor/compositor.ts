@@ -168,7 +168,6 @@ export default class Smelter {
       await this.coreSmelter?.terminate();
     });
   }
-
 }
 
 function resolveFramerate(framerate?: number | Framerate): Framerate {

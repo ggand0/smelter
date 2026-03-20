@@ -1,9 +1,10 @@
 import { Api } from '@swmansion/smelter';
+import type { StatsReport } from '@swmansion/smelter';
 import type { SmelterManager } from './smelterManager';
 import type { RegisterOutputRequest } from './api/output';
 import { inputRefIntoRawId, type InputRef, type RegisterInputRequest } from './api/input';
 import { imageRefIntoRawId, type ImageRef } from './api/image';
-import { type StatsReport } from '@swmansion/smelter';
+import { fromApiStatsReport } from './api/stats';
 
 export { Api };
 
@@ -154,9 +155,10 @@ export class ApiClient {
   }
 
   public async stats(): Promise<StatsReport> {
-    return this.serverManager.sendRequest({
+    const response = (await this.serverManager.sendRequest({
       method: 'GET',
       route: `/stats`,
-    });
+    })) as Api.StatsReport;
+    return fromApiStatsReport(response);
   }
 }
