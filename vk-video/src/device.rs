@@ -39,6 +39,9 @@ pub(crate) const DECODE_EXTENSIONS: &[&CStr] = &[
     vk::KHR_VIDEO_DECODE_H264_NAME,
 ];
 
+/// Optional AV1 decode extension — enabled when available.
+pub(crate) const AV1_DECODE_EXTENSION: &CStr = vk::KHR_VIDEO_DECODE_AV1_NAME;
+
 pub(crate) const ENCODE_EXTENSIONS: &[&CStr] = &[
     vk::KHR_VIDEO_ENCODE_QUEUE_NAME,
     vk::KHR_VIDEO_ENCODE_H264_NAME,
@@ -248,6 +251,20 @@ impl VulkanDevice {
                 false => [].iter().copied(),
             })
             .collect::<Vec<_>>();
+
+        // Add AV1 decode extension if available
+        if adapter.supports_decoding() {
+            let device_extensions = unsafe {
+                instance.instance.enumerate_device_extension_properties(adapter.physical_device)
+            }.unwrap_or_default();
+            let has_av1 = device_extensions.iter().any(|e| {
+                let name = unsafe { std::ffi::CStr::from_ptr(e.extension_name.as_ptr()) };
+                name == AV1_DECODE_EXTENSION
+            });
+            if has_av1 {
+                required_extensions.push(AV1_DECODE_EXTENSION);
+            }
+        }
 
         #[cfg(feature = "wgpu")]
         append_wgpu_device_extensions(&adapter, descriptor.wgpu_features, &mut required_extensions);
